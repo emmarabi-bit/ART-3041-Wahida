@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>paper & petals. — Every card tells a story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F8F3EC;--blush:#E8D4D0;--rose:#B58B80;--brown:#8B7568;--ink:#302B29;
+  --wine:#60352f;--line:rgba(139,117,104,.34);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Poppins',sans-serif;font-weight:300}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+header{height:82px;padding:0 5.2%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(248,243,236,.94);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.brand{font-family:'Cormorant Garamond',serif;font-size:35px;font-style:italic;letter-spacing:-1px;white-space:nowrap}
+nav{display:flex;gap:clamp(22px,4vw,62px);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+nav a{transition:color .2s}nav a:hover{color:var(--rose)}
+.header-icons{display:flex;gap:19px;font-size:19px}
+.hero{min-height:590px;display:grid;grid-template-columns: .92fr 1.08fr;overflow:hidden;background:linear-gradient(115deg,#f7e9e1 0%,#f1ddd5 52%,#e8d0c7 100%)}
+.hero-copy{padding:100px 8% 75px 15%;align-self:center;position:relative;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#66534c;margin:0 0 24px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400}
+h1{font-size:clamp(48px,5.7vw,82px);line-height:1.02;letter-spacing:-2px;margin:0 0 25px}
+.hero-copy p:not(.eyebrow){font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.25;max-width:390px;margin:0 0 30px}
+.primary{display:inline-flex;align-items:center;gap:18px;background:var(--wine);color:#fff8f2;padding:17px 27px;border:1px solid var(--wine);font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:.25s}
+.primary:hover{background:transparent;color:var(--wine)}
+.hero-art{min-height:590px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-art:before{content:"";position:absolute;width:76%;height:76%;right:5%;top:12%;border-radius:50%;background:radial-gradient(circle,#f8eee8 0%,#e8cfc5 68%,transparent 69%);opacity:.85}
+.hero-art:after{content:"";position:absolute;inset:auto 0 0;height:25%;background:linear-gradient(transparent,rgba(139,117,104,.13))}
+.petal{position:absolute;color:#b98079;opacity:.55;font-size:58px;filter:blur(.2px)}
+.p1{top:8%;right:17%;transform:rotate(25deg)}.p2{bottom:12%;left:7%;font-size:42px;transform:rotate(-28deg)}.p3{top:22%;left:13%;font-size:34px}
+.card{position:absolute;width:245px;height:330px;box-shadow:0 22px 45px rgba(75,48,39,.19);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+.card .inner{width:100%;height:100%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.card small{font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.card em{font-family:'Cormorant Garamond',serif;font-size:35px}
+.card .ornament{font-size:30px;line-height:1}
+.card-one{background:#fbf5ed;color:#94766a;transform:rotate(-8deg) translate(-95px,20px);z-index:2}
+.card-two{background:#633a35;color:#f1dcd0;transform:rotate(7deg) translate(100px,-25px);z-index:1}
+.card-three{background:#e6c9c1;color:#8b6259;transform:rotate(13deg) translate(195px,90px);width:190px;height:260px;z-index:0}
+.hero-caption{position:absolute;bottom:25px;right:8%;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#6f554d;z-index:3}
+.section{padding:70px 8%}
+.section-heading{text-align:center;margin:0 auto 34px}
+.section-heading h2{font-size:39px;font-style:italic;margin:0 0 9px}
+.section-heading p{font-size:11px;letter-spacing:1.3px;color:var(--brown);margin:0}
+.category-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+.category{min-width:0;text-align:center}
+.category-art{height:142px;background:linear-gradient(145deg,#f3e1d9,#e8d1c9);display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;overflow:hidden;transition:transform .25s}
+.category:hover .category-art{transform:translateY(-5px)}
+.mini-card{width:75%;height:78%;background:#fbf6ef;box-shadow:0 9px 20px #8b75682b;display:flex;align-items:center;justify-content:center;color:#9c766a;border:1px solid #d7bdb2;font-family:'Cormorant Garamond',serif;font-size:21px;font-style:italic;transform:rotate(-4deg)}
+.category:nth-child(2n) .mini-card{transform:rotate(4deg);background:#f7eae3}
+.category:nth-child(3n) .mini-card{background:#d9b8ad;color:#fff8f2}
+.category h3{font-size:16px;margin:0;font-weight:400}
+.how{background:#f0e2da;position:relative;overflow:hidden}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:38px auto 0}
+.step{text-align:center;position:relative}
+.step-number{width:39px;height:39px;border-radius:50%;background:var(--wine);color:white;display:grid;place-items:center;margin:0 auto 15px;font-family:'Cormorant Garamond',serif;font-size:20px}
+.step h3{font-size:19px;margin:0 0 8px}
+.step p{font-size:11px;line-height:1.7;color:#79665d;margin:0 auto;max-width:190px}
+.inspiration{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.inspiration-art{min-height:350px;background:linear-gradient(140deg,#ead2c9,#f8eee7);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.inspiration-art .big-card{width:230px;height:290px;background:#fbf6ef;border:1px solid #c9a99c;box-shadow:0 18px 35px #4d33252b;display:grid;place-items:center;text-align:center;color:#8b665d;transform:rotate(-7deg);font:italic 34px 'Cormorant Garamond',serif}
+.inspiration-art .ribbon{position:absolute;width:150px;height:150px;border:18px solid #b58b80;border-radius:50%;right:12%;top:13%;opacity:.55}
+.inspiration-copy h2{font-size:43px;line-height:1.1;margin:0 0 18px}
+.inspiration-copy p{font-family:'Cormorant Garamond',serif;font-size:23px;line-height:1.35;color:#725f56;max-width:440px}
+footer{padding:38px 8%;background:#302b29;color:#f8f3ec;display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer .brand{font-size:29px}footer p{font-size:10px;letter-spacing:1px;color:#d7c6bc}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-copy{padding:70px 9% 25px}.hero-art{min-height:430px}.category-grid{grid-template-columns:repeat(4,1fr)}.inspiration{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){header{height:70px;padding:0 5%}.brand{font-size:27px}nav{gap:12px;font-size:9px;letter-spacing:1px}.header-icons{display:none}.hero-copy{padding:62px 8% 10px}h1{font-size:54px}.hero-art{min-height:360px}.card{width:175px;height:245px}.card-one{transform:rotate(-8deg) translate(-65px,15px)}.card-two{transform:rotate(7deg) translate(65px,-15px)}.card-three{width:135px;height:190px;transform:rotate(13deg) translate(125px,65px)}.section{padding:55px 6%}.category-grid{grid-template-columns:repeat(2,1fr);gap:20px}.category-art{height:160px}.steps{gap:30px 15px}.section-heading h2{font-size:33px}footer{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">paper &amp; petals.</a>
+  <nav aria-label="Main navigation"><a href="#shop">Shop</a><a href="#create">Create</a><a href="#about">About</a></nav>
+  <div class="header-icons" aria-hidden="true"><span>⌕</span><span>♡</span><span>♧</span></div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A little something meaningful</p>
+    <h1>Every card<br>tells a story.</h1>
+    <p>Create something personal, thoughtful, and completely yours.</p>
+    <a class="primary" href="#create">Create your card <span>→</span></a>
+  </div>
+  <div class="hero-art" aria-label="Elegant blush and cream greeting card arrangement">
+    <span class="petal p1">✿</span><span class="petal p2">❀</span><span class="petal p3">✧</span>
+    <div class="card card-one"><div class="inner"><small>A note for you</small><em>With Love</em><span class="ornament">♡</span></div></div>
+    <div class="card card-two"><div class="inner"><small>A thoughtful gesture</small><em>Just Because</em><span class="ornament">✧</span></div></div>
+    <div class="card card-three"><div class="inner"><small>Made with care</small><em>Thank You</em><span class="ornament">❀</span></div></div>
+    <div class="hero-caption">Thoughtfully made, beautifully yours.</div>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <div class="section-heading"><h2>Explore Cards</h2><p>For every occasion, and every feeling</p></div>
+  <div class="category-grid">
+    <a class="category" href="#create"><div class="category-art"><div class="mini-card">Celebrate</div></div><h3>Birthday</h3></a>
+    <a class="category" href="#create"><div class="category-art"><div class="mini-card">Thank You</div></div><h3>Thank You</h3></a>
+    <a class="category" href="#create"><div class="category-art"><div class="mini-card">With Love</div></div><h3>Appreciation</h3></a>
+    <a class="category" href="#create"><div class="category-art"><div class="mini-card">The Future</div></div><h3>Graduation</h3></a>
+    <a class="category" href="#create"><div class="category-art"><div class="mini-card">Together</div></div><h3>Wedding</h3></a>
+    <a class="category" href="#create"><div class="category-art"><div class="mini-card">Well Done</div></div><h3>Congratulations</h3></a>
+    <a class="category" href="#create"><div class="category-art"><div class="mini-card">Get Well</div></div><h3>Get Well Soon</h3></a>
+  </div>
+</section>
+
+<section class="section how" id="create">
+  <div class="section-heading"><h2>How It Works</h2><p>A few thoughtful steps to make it yours</p></div>
+  <div class="steps">
+    <div class="step"><div class="step-number">1</div><h3>Choose a Card</h3><p>Find a style that feels just right for your occasion.</p></div>
+    <div class="step"><div class="step-number">2</div><h3>Personalize the Message</h3><p>Add your own words, from the heart.</p></div>
+    <div class="step"><div class="step-number">3</div><h3>Customize the Design</h3><p>Make it special with colors and thoughtful details.</p></div>
+    <div class="step"><div class="step-number">4</div><h3>Order</h3><p>Finish your creation and share something meaningful.</p></div>
+  </div>
+</section>
+
+<section class="section inspiration" id="about">
+  <div class="inspiration-art"><div class="ribbon"></div><div class="big-card">Made with<br>your words<br><span style="font-size:24px">♡</span></div></div>
+  <div class="inspiration-copy"><p class="eyebrow">A personal touch</p><h2>Made with your words.</h2><p>Designed with your imagination in mind. From a simple note to a keepsake worth holding onto, create a card that feels beautifully and unmistakably yours.</p><a class="primary" href="#create">Make it personal <span>→</span></a></div>
+</section>
+</main>
+<footer><a class="brand" href="#">paper &amp; petals.</a><p>MEANINGFUL MOMENTS, BEAUTIFULLY MADE</p><p>© 2026 paper &amp; petals.</p></footer>
+</body>
+</html>
